@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños, mi Keren</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f3;--bg2:#ffe9ee;--card:#fffdfb;--ink:#5a2a35;--soft:#9a6a74;--rose:#f7b8c6;--red:#d9566b;--cream:#fdf1e3;--line:#f1cfd6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1a20;--bg2:#3a222a;--card:#3f2830;--ink:#fbe6ea;--soft:#d8aab4;--rose:#c9788b;--red:#ff8aa0;--cream:#4a2f37;--line:#5c3b45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1a20;--bg2:#3a222a;--card:#3f2830;--ink:#fbe6ea;--soft:#d8aab4;--rose:#c9788b;--red:#ff8aa0;--cream:#4a2f37;--line:#5c3b45;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;line-height:1.6;overflow-x:hidden}
+h1,h2,.script{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400;color:var(--red);margin:0}
+h2{font-size:clamp(2.4rem,7vw,3.6rem);text-align:center;margin-bottom:.3rem}
+.sub{text-align:center;color:var(--soft);font-style:italic;margin:0 0 2rem}
+section{min-height:100vh;padding:5rem 1.2rem;position:relative}
+.wrap{max-width:980px;margin:auto}
+.alt{background:linear-gradient(var(--bg),var(--bg2) 50%,var(--bg))}
+.btn{font:inherit;font-size:1.15rem;background:var(--red);color:#fff;border:0;border-radius:99px;padding:.8rem 2rem;cursor:pointer;box-shadow:0 8px 24px rgba(217,86,107,.3);transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red);box-shadow:none}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.h{position:absolute;bottom:-40px;animation:up linear forwards;opacity:.0}
+@keyframes up{10%{opacity:.7}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+section,nav,#music{position:relative;z-index:1}
+/* hero */
+#inicio{display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 30%,var(--bg2),var(--bg) 70%)}
+#inicio h1{font-size:clamp(3.2rem,12vw,7rem);line-height:1.1;animation:beat 3s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.03)}}
+#inicio p{max-width:520px;margin:1.2rem auto 2rem;color:var(--soft);font-style:italic}
+.reveal{opacity:0;transform:translateY(24px);transition:all 1s ease}.reveal.in{opacity:1;transform:none}
+/* letter */
+.env{max-width:560px;margin:0 auto;text-align:center}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 2rem;max-height:0;overflow:hidden;opacity:0;transition:max-height 1.6s ease,opacity 1s,padding 1s;box-shadow:0 12px 40px rgba(217,86,107,.15);text-align:left;background-image:repeating-linear-gradient(transparent 0 1.9rem,var(--line) 1.9rem calc(1.9rem + 1px))}
+.paper.open{max-height:1400px;opacity:1;padding:2rem;margin-top:1.5rem}
+.paper p{margin:0 0 1rem;line-height:1.9rem}.paper .sign{text-align:right;font-family:'Great Vibes',cursive;font-size:2rem;color:var(--red)}
+.seal{font-size:5rem;cursor:pointer;display:block;transition:transform .5s;filter:drop-shadow(0 6px 10px rgba(217,86,107,.3))}.seal.open{transform:scale(.6) rotate(-10deg)}
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2rem 1.5rem;padding:.5rem}
+.pol{background:#fff;padding:.7rem .7rem 1rem;box-shadow:0 8px 24px rgba(90,42,53,.18);transform:rotate(var(--r));transition:transform .35s;cursor:pointer;color:#5a2a35;text-align:center}
+.pol:hover{transform:rotate(0) scale(1.05);z-index:2}
+.ph{aspect-ratio:1;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;color:#9a6a74;font-size:1rem;text-align:center;padding:.5rem}
+.ph img{width:100%;height:100%;object-fit:cover}.ph b{font-size:2.2rem}
+.pol small{display:block;color:#d9566b;font-style:italic;margin-top:.5rem}.pol span{font-family:'Great Vibes',cursive;font-size:1.5rem;line-height:1.2;display:block}
+#lb{position:fixed;inset:0;background:rgba(40,15,22,.88);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;padding:1.2rem;color:#fff;text-align:center}
+#lb.show{display:flex}#lb img{max-width:100%;max-height:70vh;border:8px solid #fff;border-radius:4px}#lb p{margin:.8rem 0}
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;box-shadow:0 8px 24px rgba(217,86,107,.12)}
+.vbox{aspect-ratio:16/9;border-radius:10px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;color:var(--soft);cursor:pointer;text-align:center;padding:.5rem}
+.vbox video,.vbox iframe{width:100%;height:100%;border:0;background:#000}.vid p{margin:.6rem .3rem 0;text-align:center;font-style:italic}
+.vlink{display:flex;gap:.4rem;margin-top:.6rem}.vlink input{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:.4rem .7rem;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.vlink button{font:inherit;font-size:.95rem;border:0;background:var(--rose);color:#5a2a35;border-radius:99px;padding:.4rem .9rem;cursor:pointer}
+/* reasons */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.rc{perspective:900px;height:200px;cursor:pointer}
+.ri{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.rc.flip .ri{transform:rotateY(180deg)}
+.rc:hover .ri{transform:translateY(-6px)}.rc.flip:hover .ri{transform:rotateY(180deg) translateY(-6px)}
+.f,.b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.2rem;border:1px solid var(--line)}
+.f{background:var(--card);flex-direction:column;font-size:2.6rem;color:var(--red)}.f small{font-size:1rem;color:var(--soft);font-style:italic}
+.b{background:var(--red);color:#fff;transform:rotateY(180deg);font-size:1.15rem}
+/* timeline */
+.tl{position:relative;max-width:700px;margin:auto;padding-left:2rem;border-left:2px dashed var(--rose)}
+.ev{position:relative;margin-bottom:2rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.3rem}
+.ev::before{content:'❤';position:absolute;left:calc(-2rem - 10px);top:1rem;color:var(--red);background:var(--bg);font-size:1.2rem;line-height:1}
+.ev time{color:var(--red);font-weight:600;font-size:1rem;letter-spacing:.05em;text-transform:uppercase}.ev h3{margin:.1rem 0 .3rem;font-weight:600;font-size:1.4rem}.ev p{margin:0;color:var(--soft)}
+/* final */
+#final{display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 50%,var(--bg2),var(--bg) 75%)}
+#final h2{font-size:clamp(2.6rem,9vw,5rem);line-height:1.2;margin-bottom:1.5rem}
+.big{font-size:4rem;animation:beat 1.6s infinite}
+/* nav + music */
+nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + .6rem);left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:.2rem;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:.25rem .4rem;max-width:96vw;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:.2rem .6rem;border-radius:99px;white-space:nowrap}nav a:hover{background:var(--rose)}
+#music{position:fixed;right:1rem;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);z-index:20;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 18px rgba(217,86,107,.4)}
+#music.on{animation:beat 1.4s infinite}
+.hint{font-size:.95rem;color:var(--soft);text-align:center;margin-top:1.5rem;font-style:italic}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<nav>
+<a href="#inicio">Inicio</a><a href="#carta">Carta</a><a href="#fotos">Fotos</a><a href="#videos">Video</a><a href="#razones">Razones</a><a href="#historia">Historia</a><a href="#final">Final</a>
+</nav>
+<button id="music" title="Música" aria-label="Reproducir o pausar música">♪</button>
+<audio id="audio" loop></audio>
+<input type="file" id="pick" hidden>
+
+<section id="inicio"><div class="wrap">
+<h1 class="reveal">Feliz cumpleaños,<br>mi Keren ❤️</h1>
+<!-- ✏️ Cambia esta dedicatoria -->
+<p class="reveal">Hoy el mundo celebra el día en que llegaste a él, y yo celebro cada día que te tengo a mi lado. Hice esta pagina solo para ti.</p>
+<button class="btn reveal" onclick="document.getElementById('carta').scrollIntoView()">Comenzar</button>
+</div></section>
+
+<section id="carta" class="alt"><div class="wrap">
+<h2>Una carta para ti</h2><p class="sub">Toca el sello para abrirla</p>
+<div class="env">
+<span class="seal" id="seal" role="button" tabindex="0">💌</span>
+<!-- ✏️ Escribe aquí tu carta: cada <p> es un párrafo -->
+<div class="paper" id="paper">
+<p>Mi amor,</p>
+<p>Hoy cumples un año más y yo no puedo dejar de pensar en la suerte inmensa que tengo al vivir este momento contigo. Contigo aprendí que la felicidad cabe en las cosas simples: una risa, un abrazo, un silencio compartido.</p>
+<p>Gracias por tu paciencia, por tu ternura, por mirarme como lo haces. Eres mi lugar favorito en el mundo y mi mejor coincidencia.</p>
+<p>Que este nuevo año te llene de exitos, y que yo tenga el honor de seguir a tu lado para ver tus victorias. Te amo hoy, mañana y siempre.</p>
+<p class="sign">Tu novio Anibal</p>
+</div></div></div></section>
+
+<section id="fotos"><div class="wrap">
+<h2>Fotos jeje</h2><p class="sub"></p>
+<div class="grid" id="grid"></div>
+<p class="hint"></p>
+</div></section>
+
+<section id="videos" class="alt"><div class="wrap">
+<h2>Nuestros videos</h2><p class="sub">Momentos que quiero volver a vivir contigo</p>
+<div class="vids" id="vids"></div>
+<p class="hint"></p>
+</div></section>
+
+<section id="razones"><div class="wrap">
+<h2>Razones por las que te amo</h2><p class="sub">Toca cada corazón</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section id="historia" class="alt"><div class="wrap">
+<h2>Nuestra historia</h2><p class="sub">Del primer hola hasta hoy</p>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<section id="final"><div class="wrap">
+<div class="big reveal">💖</div>
+<h2 class="reveal">Si pudiera volver a elegir, volvería a elegirte a ti</h2>
+<p class="reveal" style="color:var(--soft);font-style:italic;max-width:520px;margin:0 auto 2rem">Feliz cumpleaños, mi vida. Gracias por existir y por dejarme amarte.</p>
+<button class="btn reveal" id="burst">Un abrazo infinito 🤍</button>
+</div></section>
+
+<div id="lb"><img id="lbi" alt=""><p id="lbt"></p>
+<div><button class="btn ghost" id="lbc" style="color:#fff;border-color:#fff">Cambiar foto</button> <button class="btn" id="lbx">Cerrar</button></div></div>
+
+<script>
+/* ============ ✏️ EDITA AQUÍ TUS CONTENIDOS ============ */
+const FOTOS=[
+ {src:"https://i.ibb.co/QFJB1z83/Whats-App-Image-2026-12-06-at-14-44-56.jpg",texto:"Nuestro primer halloween"},
+ {src:"https://i.ibb.co/GQsqzvD6/Whats-App-Image-2026-12-06-at-14-45-49.jpg",texto:"Ese día que salimos"},
+ {src:"https://i.ibb.co/8D4cvVZF/Whats-App-Image-2026-12-06-at-14-51-52-1.jpg",texto:"el otro dia"},
+ {src:"https://i.ibb.co/5WvrbWsf/Whats-App-Image-2026-12-06-at-15-34-34.jpg",texto:"Nuestro primer picnic"},
+ {src:"https://i.ibb.co/Pvd8RwW2/Whats-App-Image-2026-12-06-at-15-36-14.jpg",texto:"Aventuras juntos"},
+ {src:"https://i.ibb.co/hx9Dx1K9/Whats-App-Image-2026-12-06-at-14-51-52-2.jpg",texto:"cuando de depile o algo asi xd"},
+ {src:"https://i.ibb.co/JRZ8XHJG/Whats-App-Image-2026-12-06-at-15-35-29.jpg",texto:"Mi persona favorita"}
+ 
+]; 
+const VIDEOS=[
+ {src:"https://imgbasket.com/i/dq18wRApdaJVcwiCKCSLGw.mp4",titulo:"TE AMO"},
+]; 
+const MUSICA="https://files.catbox.moe/1n2ue1.mp3"; 
+const RAZONES=[
+ ["Tu sonrisa","Porque ilumina hasta mis días más grises."],
+ ["Tu forma de ser","Porque cada pequeño detalle de tu personalidad te hace única."],
+ ["Tu risa","Porque es mi sonido favorito en el mundo."],
+ ["Tu valentía","Porque me enseñas a creer en mí."],
+ ["Tu meta","Porque amo tu manera de pensar, de emprender y hacer lo que te gusta."],
+ ["Tú amor","Porque tienes una manera especial de hacerme sentir amado."],
+ ["Tu belleza","me encanta cada parte de ti, tanto por fuera como por dentro"],
+ ["Tu compañia","Pporque hasta los momentos más simples se vuelven especiales cuando estoy contigo."],
+ ["Por tu confienza","Porque contigo puedo ser yo mismo sin miedo a ser juzgado o algo."],
+ ["Tú, simplemente","porque entre tantas personas en el mundo, eres tu quien hace que quiera compartir mis días, mis sueños y mi futuro."]
+];
+const HISTORIA=[
+ ["Un día especial","Nos conocimos","En el colegio xd, me habria gustado harberte hablado mas en ese entonces."],
+ ["Nuestra primera cita","Los nervios más lindos","Fue cuando fuimos al cine juntos, estuve algo nervioso y mas cuando nos agarramos de la mano uwu."],
+ ["El día que fuimos novios","Mi mejor decisión","Estuve algo nervioso, y despues muy feiz cuando me dijiste que si."],
+ ["Nuestra primera salida al rio","Aventuras a tu lado","Cuando fuimos a san pedrito jeje, haremos mejores viajes amor."],
+ ["Hoy","Y sigo eligiéndote","Cada día contigo es mi regalo favorito."]
+];
+/* ======================================================= */
+const $=s=>document.querySelector(s),pick=$('#pick');
+function askFile(accept,cb){pick.accept=accept;pick.value='';pick.onchange=()=>{if(pick.files[0])cb(URL.createObjectURL(pick.files[0]))};pick.click()}
+/* hearts */
+const hb=$('#hearts');
+function heart(x,s){const h=document.createElement('span');h.className='h';h.textContent=['❤','💗','🤍','💕','🌸'][Math.random()*5|0];
+ h.style.left=(x??Math.random()*100)+'vw';h.style.fontSize=(s||12+Math.random()*20)+'px';h.style.animationDuration=(9+Math.random()*9)+'s';
+ hb.appendChild(h);setTimeout(()=>h.remove(),19000)}
+setInterval(()=>{if(hb.childElementCount<18&&!document.hidden)heart()},900);
+/* reveal */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.25+'s';io.observe(e)});
+/* letter */
+function toggleLetter(){$('#paper').classList.toggle('open');$('#seal').classList.toggle('open');for(let i=0;i<8;i++)setTimeout(()=>heart(30+Math.random()*40,26),i*90)}
+$('#seal').onclick=toggleLetter;$('#seal').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')toggleLetter()};
+/* gallery */
+function lightbox(i){const f=FOTOS[i],lb=$('#lb');$('#lbi').src=f.src;$('#lbt').textContent=f.texto+' · '+f.fecha;lb.classList.add('show');lb.dataset.i=i}
+const g=$('#grid');
+function drawPhoto(i){const f=FOTOS[i],el=g.children[i]||g.appendChild(document.createElement('div'));el.className='pol';el.style.setProperty('--r',((i%5)-2)*1.6+'deg');
+ el.innerHTML='';const ph=document.createElement('div');ph.className='ph';
+ if(f.src){const im=new Image();im.src=f.src;im.alt=f.texto;ph.appendChild(im)}else{ph.innerHTML='<b>📷</b>Toca para agregar tu foto'}
+ const t=document.createElement('span');t.textContent=f.texto;const d=document.createElement('small');d.textContent=f.fecha;el.append(ph,t,d);
+ el.onclick=()=>f.src?lightbox(i):askFile('image/*',u=>{f.src=u;drawPhoto(i)})}
+FOTOS.forEach((_,i)=>drawPhoto(i));
+$('#lbx').onclick=()=>$('#lb').classList.remove('show');
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('show')};
+$('#lbc').onclick=()=>{const i=$('#lb').dataset.i;askFile('image/*',u=>{FOTOS[i].src=u;drawPhoto(i);$('#lbi').src=u})};
+document.onkeydown=e=>{if(e.key==='Escape')$('#lb').classList.remove('show')};
+/* videos */
+function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);return m&&m[1]}
+function setVideo(box,u){box.innerHTML='';box.onclick=null;const y=ytId(u);
+ if(y){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+y;f.allowFullscreen=true;f.allow='fullscreen';box.appendChild(f)}
+ else{const v=document.createElement('video');v.src=u;v.controls=true;v.playsInline=true;box.appendChild(v)}}
+const vs=$('#vids');
+VIDEOS.forEach(v=>{const c=document.createElement('div');c.className='vid';
+ c.innerHTML='<div class="vbox"><b style="font-size:2.2rem">🎬</b></div><p></p><div class="vlink"><input placeholder=""><button></button></div>';   
+ const box=c.querySelector('.vbox');c.querySelector('p').textContent=v.titulo;
+ box.onclick=()=>askFile('video/*',u=>setVideo(box,u));
+ c.querySelector('button').onclick=()=>{const u=c.querySelector('input').value.trim();if(u)setVideo(box,u)};
+ if(v.src)setVideo(box,v.src);vs.appendChild(c)});
+/* reasons */
+const cs=$('#cards');
+RAZONES.forEach((r,i)=>{const c=document.createElement('div');c.className='rc';
+ c.innerHTML='<div class="ri"><div class="f">❤<small></small></div><div class="b"></div></div>';
+ c.querySelector('small').textContent='Razón #'+(i+1);c.querySelector('.b').textContent=r[0]+' — '+r[1];
+ c.onclick=()=>{c.classList.toggle('flip');if(c.classList.contains('flip')){const x=c.getBoundingClientRect();for(let k=0;k<4;k++)heart((x.left+x.width/2)/innerWidth*100,22)}};cs.appendChild(c)});
+/* timeline */
+HISTORIA.forEach(h=>{const e=document.createElement('div');e.className='ev reveal';
+ e.innerHTML='<time></time><h3></h3><p></p>';e.children[0].textContent=h[0];e.children[1].textContent=h[1];e.children[2].textContent=h[2];$('#tl').appendChild(e);io.observe(e)});
+/* final */
+$('#burst').onclick=()=>{for(let i=0;i<40;i++)setTimeout(()=>heart(Math.random()*100,20+Math.random()*30),i*70)};
+new IntersectionObserver(e=>{if(e[0].isIntersecting)for(let i=0;i<14;i++)setTimeout(()=>heart(Math.random()*100,28),i*150)},{threshold:.6}).observe($('#final'));
+/* music */
+const au=$('#audio'),mb=$('#music');
+au.preload='auto';au.loop=true;
+let musicOk=false;
+function note(t){let n=$('#note');if(!n){n=document.createElement('div');n.id='note';n.style.cssText='position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);background:var(--red);color:#fff;padding:.6rem 1.2rem;border-radius:99px;z-index:60;font-size:1rem;max-width:90vw;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)';document.body.appendChild(n)}
+ n.textContent=t;n.style.display='block';clearTimeout(n.t);n.t=setTimeout(()=>n.style.display='none',4500)}
+function fixUrl(u){u=(u||'').trim();
+ let m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return 'https://drive.google.com/uc?export=download&id='+m[1];
+ if(/dropbox\.com/.test(u))return u.replace('www.dropbox.com','dl.dropboxusercontent.com').replace(/[?&]dl=0/,'');
+ return u}
+function playMusic(){return au.play().then(()=>{mb.classList.add('on');musicOk=true}).catch(e=>{
+ if(e&&e.name==='NotAllowedError'){note('Toca ♪ para activar la música')}
+ else{note('No se pudo cargar el audio. Elige el archivo desde tu dispositivo.');mb.classList.remove('on');au.removeAttribute('src');askFile('audio/*',u=>{au.src=u;playMusic()})}})}
+if(MUSICA)au.src=fixUrl(MUSICA);
+au.addEventListener('error',()=>{if(au.getAttribute('src')){note('El enlace de música no carga. Toca ♪ para elegir un archivo.');mb.classList.remove('on');au.removeAttribute('src')}});
+function toggleMusic(){
+ if(!au.getAttribute('src')){askFile('audio/*',u=>{au.src=u;playMusic()});return}
+ if(au.paused)playMusic();else{au.pause();mb.classList.remove('on')}}
+mb.onclick=e=>{e.stopPropagation();toggleMusic()};
+/* arranca sola al primer toque en la pagina (los navegadores bloquean el autoplay) */
+function firstTap(e){if(e&&e.target.closest&&e.target.closest('#music'))return;document.removeEventListener('pointerdown',firstTap,true);if(au.getAttribute('src')&&au.paused&&!musicOk)playMusic()}
+document.addEventListener('pointerdown',firstTap,true);
+</script>
+
+</body>
+</html>
